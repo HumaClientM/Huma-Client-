@@ -8,7 +8,1660 @@
 <title>HUMA CLIENT | Kian Studio</title>
 
 <meta name="theme-color" content="#090704">
+<meta name="d<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add("js");</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HUMA CLIENT | Kian Studio</title>
+
+<meta name="theme-color" content="#090704">
 <meta name="description" content="HUMA Client - The Legend of Minecraft Clients">
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+    --black:#080704;
+    --black2:#100d08;
+    --card:#171208;
+    --gold:#d5a441;
+    --gold2:#f6d78b;
+    --gold3:#9c6c28;
+    --text:#fff4d9;
+    --muted:#a99b80;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html {
+    scroll-behavior:smooth;
+}
+
+body {
+    background:var(--black);
+    color:var(--text);
+    font-family:'Vazirmatn',Tahoma,sans-serif;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+body::before {
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-2;
+
+    background:
+    radial-gradient(ellipse at 50% 0%,#9c6c2829,transparent 55%),
+    radial-gradient(ellipse at 0% 60%,#d5a4410b,transparent 40%),
+    radial-gradient(ellipse at 100% 80%,#d5a4410b,transparent 40%);
+}
+
+#particles {
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:0;
+}
+
+/* SCROLL BAR */
+
+::-webkit-scrollbar {
+    width:7px;
+}
+
+::-webkit-scrollbar-track {
+    background:#080704;
+}
+
+::-webkit-scrollbar-thumb {
+    background:#a8782e;
+    border-radius:20px;
+}
+
+/* HEADER */
+
+header, main, footer {
+    position:relative;
+    z-index:1;
+}
+
+header {
+    position:fixed;
+    top:0;
+    width:100%;
+    z-index:1000;
+
+    background:#090704d9;
+    backdrop-filter:blur(20px);
+
+    border-bottom:1px solid #d5a44124;
+}
+
+.nav {
+    max-width:1250px;
+    margin:auto;
+    padding:15px 25px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    font-size:20px;
+    font-weight:900;
+    color:var(--gold2);
+    letter-spacing:1px;
+}
+
+.brand img {
+    width:45px;
+    height:45px;
+    object-fit:contain;
+    filter:drop-shadow(0 0 12px #d5a44177);
+    animation:iconFloat 4s ease-in-out infinite;
+}
+
+.navlinks {
+    display:flex;
+    align-items:center;
+    gap:27px;
+}
+
+.navlinks a {
+    color:var(--muted);
+    font-size:13px;
+    transition:.3s;
+}
+
+.navlinks a:hover {
+    color:var(--gold2);
+}
+
+/* BUTTONS */
+
+.btn {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+
+    padding:13px 25px;
+    border-radius:12px;
+
+    font-family:inherit;
+    font-size:13px;
+    font-weight:800;
+
+    text-decoration:none;
+    transition:.35s;
+    cursor:pointer;
+}
+
+.btn-gold {
+    color:#140d03;
+
+    background:
+    linear-gradient(135deg,#ffe6a4,#d5a441,#9c6c28);
+
+    box-shadow:0 5px 25px #d5a44125;
+}
+
+.btn-gold:hover {
+    transform:translateY(-5px);
+    box-shadow:0 10px 35px #d5a44165;
+}
+
+.btn-outline {
+    color:var(--gold2);
+    border:1px solid #b68b40;
+    background:#d5a44108;
+}
+
+.btn-outline:hover {
+    background:#d5a44120;
+    transform:translateY(-4px);
+}
+
+/* HERO */
+
+.hero {
+    min-height:100vh;
+
+    max-width:1250px;
+    margin:auto;
+    padding:130px 30px 80px;
+
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    gap:40px;
+}
+
+.hero-content {
+    animation:heroEnter 1s both;
+}
+
+.tag {
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+
+    padding:8px 17px;
+
+    border:1px solid #d5a44155;
+    border-radius:50px;
+
+    background:#d5a4410c;
+    color:var(--gold2);
+
+    font-size:12px;
+}
+
+.tag i {
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--gold2);
+
+    box-shadow:0 0 15px var(--gold2);
+    animation:blink 2s infinite;
+}
+
+.hero h1 {
+    font-size:clamp(43px,6vw,78px);
+    font-weight:900;
+    line-height:1.45;
+    margin:25px 0;
+}
+
+.hero h1 span {
+    display:block;
+
+    background:linear-gradient(
+        100deg,
+        #9c6c28,
+        #ffe5a0,
+        #d5a441,
+        #fff1c8
+    );
+
+    background-size:300%;
+    background-clip:text;
+    -webkit-background-clip:text;
+    color:transparent;
+
+    animation:goldFlow 7s linear infinite;
+}
+
+.hero p {
+    color:var(--muted);
+    line-height:2.2;
+    font-size:15px;
+    max-width:570px;
+}
+
+.hero-buttons {
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-top:32px;
+}
+
+.hero-info {
+    margin-top:30px;
+    color:#8d7c5c;
+    font-size:12px;
+}
+
+/* LOGO */
+
+.hero-logo {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    min-height:520px;
+}
+
+.logo-circle {
+    position:absolute;
+
+    width:min(440px,90%);
+    aspect-ratio:1;
+
+    border:1px solid #d5a44155;
+    border-radius:50%;
+
+    box-shadow:
+    0 0 70px #d5a44114,
+    inset 0 0 80px #d5a44112;
+
+    animation:rotate 40s linear infinite;
+}
+
+.logo-circle::before {
+    content:"";
+    position:absolute;
+    inset:20px;
+
+    border:1px dashed #d5a44165;
+    border-radius:50%;
+}
+
+.logo-circle::after {
+    content:"";
+    position:absolute;
+    inset:-30px;
+
+    border:1px solid #d5a44120;
+    border-radius:50%;
+}
+
+.logo-image {
+    width:min(370px,75%);
+    aspect-ratio:1;
+
+    object-fit:contain;
+
+    position:relative;
+    z-index:2;
+
+    filter:
+    drop-shadow(0 0 20px #d5a44155)
+    drop-shadow(0 0 60px #d5a44125);
+
+    animation:float 5s ease-in-out infinite;
+}
+
+.logo-text {
+    position:absolute;
+    bottom:10px;
+
+    color:var(--gold2);
+    letter-spacing:8px;
+    font-size:12px;
+}
+
+/* GENERAL SECTION */
+
+section {
+    padding:110px 25px;
+}
+
+.container {
+    max-width:1200px;
+    margin:auto;
+}
+
+.section-title {
+    text-align:center;
+    margin-bottom:55px;
+}
+
+.section-title small {
+    color:var(--gold3);
+    letter-spacing:5px;
+    font-size:11px;
+    font-weight:800;
+}
+
+.section-title h2 {
+    color:var(--gold2);
+    font-size:clamp(30px,4vw,45px);
+    margin:10px 0;
+}
+
+.section-title p {
+    color:var(--muted);
+    font-size:14px;
+}
+
+/* ABOUT */
+
+.about-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.box {
+    padding:35px;
+
+    background:
+    linear-gradient(145deg,#211909,#100c06);
+
+    border:1px solid #9c6c2845;
+    border-radius:22px;
+
+    transition:.4s;
+}
+
+.box:hover {
+    transform:translateY(-5px);
+    border-color:var(--gold);
+    box-shadow:0 15px 50px #d5a44110;
+}
+
+.box h3 {
+    color:var(--gold2);
+    font-size:23px;
+    margin-bottom:15px;
+}
+
+.box p {
+    color:var(--muted);
+    font-size:14px;
+    line-height:2.3;
+}
+
+.studio-box {
+    text-align:center;
+}
+
+.studio-box img {
+    width:120px;
+    height:120px;
+    object-fit:contain;
+    filter:drop-shadow(0 0 20px #d5a44144);
+}
+
+.studio-box h3 {
+    margin-top:15px;
+    font-size:28px;
+}
+
+.studio-box small {
+    color:var(--gold3);
+    letter-spacing:5px;
+}
+
+/* VERSION CARDS */
+
+.versions {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.version {
+    position:relative;
+    overflow:hidden;
+
+    padding:30px;
+
+    background:linear-gradient(145deg,#211909,#100c06);
+    border:1px solid #80602d66;
+    border-radius:22px;
+
+    transition:.4s;
+}
+
+.version::before {
+    content:"";
+    position:absolute;
+
+    width:200px;
+    height:200px;
+
+    background:#d5a44112;
+    filter:blur(70px);
+    border-radius:50%;
+
+    top:-100px;
+    left:-80px;
+}
+
+.version:hover {
+    transform:translateY(-12px);
+    border-color:var(--gold);
+
+    box-shadow:0 20px 60px #d5a44120;
+}
+
+.version.pro {
+    border-color:#d5a441;
+    box-shadow:inset 0 0 45px #d5a44109;
+}
+
+.version.god {
+    border-color:#ffe0a0;
+}
+
+.version-label {
+    color:var(--gold2);
+    font-size:11px;
+    letter-spacing:3px;
+}
+
+.version h3 {
+    font-size:32px;
+    color:var(--gold2);
+    margin:17px 0;
+}
+
+.version p {
+    color:var(--muted);
+    font-size:13px;
+    min-height:65px;
+}
+
+.version .price {
+    padding:15px 0;
+    margin:15px 0;
+
+    border-top:1px solid #8e682c44;
+    border-bottom:1px solid #8e682c44;
+
+    color:var(--gold2);
+    font-size:14px;
+}
+
+.version ul {
+    list-style:none;
+    margin:20px 0;
+}
+
+.version li {
+    color:#c6b796;
+    font-size:13px;
+    margin:12px 0;
+}
+
+.version li::before {
+    content:"✦";
+    color:var(--gold);
+    margin-left:10px;
+}
+
+.version .btn {
+    width:100%;
+}
+
+/* FEATURES */
+
+.features {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.feature {
+    padding:27px;
+
+    background:#171208;
+    border:1px solid #80602d55;
+    border-radius:20px;
+
+    transition:.4s;
+}
+
+.feature:hover {
+    transform:translateY(-8px);
+    border-color:var(--gold);
+}
+
+.feature-icon {
+    width:58px;
+    height:58px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:15px;
+    background:#d5a44113;
+
+    color:var(--gold2);
+    font-size:25px;
+
+    border:1px solid #d5a44144;
+    overflow:hidden;
+    box-shadow:0 0 22px #d5a44112;
+}
+
+.feature-icon img {
+    width:38px;
+    height:38px;
+    object-fit:contain;
+    filter:drop-shadow(0 0 8px #d5a44188);
+    animation:iconFloat 3.5s ease-in-out infinite;
+}
+
+.feature h3 {
+    color:var(--gold2);
+    margin:15px 0 7px;
+    font-size:18px;
+}
+
+.feature p {
+    color:var(--muted);
+    font-size:13px;
+    line-height:2;
+}
+
+/* SUPPORT */
+
+.support-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.support-card {
+    padding:35px;
+
+    background:linear-gradient(145deg,#211909,#100c06);
+    border:1px solid #80602d66;
+    border-radius:22px;
+}
+
+.support-card h3 {
+    color:var(--gold2);
+    font-size:23px;
+    margin:15px 0;
+}
+
+.support-card p {
+    color:var(--muted);
+    font-size:14px;
+    margin-bottom:25px;
+}
+
+.email {
+    direction:ltr;
+    display:inline-block;
+    color:var(--gold2);
+    word-break:break-all;
+}
+
+/* FAQ */
+
+.faq {
+    max-width:850px;
+    margin:auto;
+}
+
+details {
+    background:#171208;
+    border:1px solid #80602d66;
+    border-radius:15px;
+    padding:20px;
+    margin-bottom:15px;
+    transition:.3s;
+}
+
+details[open] {
+    border-color:var(--gold);
+}
+
+summary {
+    cursor:pointer;
+    color:var(--gold2);
+    font-weight:700;
+}
+
+details p {
+    color:var(--muted);
+    font-size:13px;
+    margin-top:15px;
+    line-height:2;
+}
+
+/* FOOTER */
+
+footer {
+    padding:45px 25px;
+
+    background:#080704;
+    border-top:1px solid #80602d55;
+}
+
+.footer {
+    max-width:1200px;
+    margin:auto;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.footer strong {
+    color:var(--gold2);
+}
+
+/* REVEAL */
+
+.reveal {
+    opacity:1;
+    transform:none;
+}
+
+.js .reveal {
+    opacity:0;
+    transform:translateY(45px);
+    transition:opacity .85s ease, transform .85s cubic-bezier(.2,.75,.25,1);
+}
+
+.js .reveal.visible {
+    opacity:1;
+    transform:translateY(0);
+}
+
+.reveal.visible {
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* ANIMATIONS */
+
+@keyframes heroEnter {
+    from {
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to {
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes float {
+    0%,100% {
+        transform:translateY(0) rotate(-2deg);
+    }
+    50% {
+        transform:translateY(-18px) rotate(2deg);
+    }
+}
+
+@keyframes rotate {
+    to {
+        transform:rotate(360deg);
+    }
+}
+
+@keyframes blink {
+    50% {
+        opacity:.3;
+    }
+}
+
+@keyframes goldFlow {
+    to {
+        background-position:300% center;
+    }
+}
+
+.btn-gold {
+    background-size:200% 200%;
+    animation:buttonShimmer 5s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+    0%,100% { transform:translateY(0) scale(1); }
+    50% { transform:translateY(-4px) scale(1.04); }
+}
+
+@keyframes buttonShimmer {
+    0%,100% { background-position:0% 50%; }
+    50% { background-position:100% 50%; }
+}
+
+@keyframes cardGlow {
+    0%,100% { box-shadow:0 0 0 #d5a44100; }
+    50% { box-shadow:0 12px 38px #d5a44112; }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+
+    .navlinks {
+        display:none;
+    }
+
+    .hero {
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .hero p {
+        margin:auto;
+    }
+
+    .hero-buttons {
+        justify-content:center;
+    }
+
+    .hero-logo {
+        min-height:400px;
+    }
+
+    .about-grid,
+    .support-grid {
+        grid-template-columns:1fr;
+    }
+
+    .versions {
+        grid-template-columns:1fr;
+    }
+
+    .features {
+        grid-template-columns:1fr 1fr;
+    }
+}
+
+@media(max-width:550px) {
+
+    .features {
+        grid-template-columns:1fr;
+    }
+
+    .hero h1 {
+        font-size:43px;
+    }
+
+    section {
+        padding:75px 18px;
+    }
+
+    .hero-logo {
+        min-height:320px;
+    }
+
+    .footer {
+        flex-direction:column;
+        text-align:center;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,
+    *::before,
+    *::after {
+        animation:none!important;
+        transition:none!important;
+        scroll-behavior:auto!important;
+    }
+
+    .reveal, .js .reveal {
+        opacity:1;
+        transform:none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<header>
+
+<div class="nav">
+
+    <a class="brand" href="#home">
+        <img src="./Lo.png" alt="HUMA">
+        HUMA CLIENT
+    </a>
+
+    <nav class="navlinks">
+        <a href="#about">درباره هما</a>
+        <a href="#versions">نسخه‌ها</a>
+        <a href="#features">امکانات</a>
+        <a href="#support">پشتیبانی</a>
+    </nav>
+
+    <a href="#versions" class="btn btn-gold">
+        دریافت هما
+    </a>
+
+</div>
+
+</header>
+
+
+<!-- HERO -->
+
+<main>
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="tag">
+            <i></i>
+            افسانه‌ای که دوباره متولد شد
+        </div>
+
+        <h1>
+            فراتر از
+            <span>محدودیت‌ها</span>
+        </h1>
+
+        <p>
+            به دنیای HUMA Client خوش آمدید.
+
+            یک تجربه اختصاصی برای Minecraft،
+            با هویتی مستقل، طراحی ویژه و سه نسخه
+            برای انتخاب شما.
+
+            هما، قدرتی از دل افسانه‌ها.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#versions" class="btn btn-gold">
+                دریافت HUMA
+                ✦
+            </a>
+
+            <a href="#about" class="btn btn-outline">
+                کشف داستان هما
+            </a>
+
+        </div>
+
+        <div class="hero-info">
+            A KIAN STUDIO PROJECT
+            <br>
+            FREE · PRO · GOD
+        </div>
+
+    </div>
+
+
+    <div class="hero-logo">
+
+        <div class="logo-circle"></div>
+
+        <img
+            src="./Lo.png"
+            class="logo-image"
+            alt="HUMA Official Logo"
+        >
+
+        <div class="logo-text">
+            HUMA CLIENT
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<div class="container">
+
+    <div class="section-title reveal">
+
+        <small>THE LEGEND</small>
+
+        <h2>داستان HUMA</h2>
+
+        <p>
+            هر افسانه‌ای از یک ایده شروع می‌شود.
+        </p>
+
+    </div>
+
+
+    <div class="about-grid">
+
+        <div class="box reveal">
+
+            <h3>هما کلاینت چیست؟</h3>
+
+            <p>
+                HUMA Client یک پروژه اختصاصی در دنیای Minecraft است
+                که با هدف ارائه تجربه‌ای متفاوت، رابط کاربری اختصاصی،
+                امکانات قابل تنظیم و محیطی مدرن توسعه داده می‌شود.
+            </p>
+
+            <br>
+
+            <p>
+                هما با الهام از پرنده افسانه‌ای هما ساخته شده است.
+                نمادی از شکوه، قدرت و آزادی.
+            </p>
+
+            <br>
+
+            <p>
+                این پروژه دارای سه نسخه مختلف است:
+            </p>
+
+            <p>✦ HUMA Free</p>
+            <p>✦ HUMA Pro</p>
+            <p>✦ HUMA God</p>
+
+        </div>
+
+
+        <div class="box studio-box reveal">
+
+            <img src="./Lo.png" alt="HUMA">
+
+            <h3>KIAN STUDIO</h3>
+
+            <small>CREATIVE TECHNOLOGY</small>
+
+            <br><br>
+
+            <p>
+                HUMA Client یکی از پروژه‌های Kian Studio است.
+
+                کیان استودیو با هدف ساخت نرم‌افزارها،
+                بازی‌ها و تجربه‌های دیجیتال فعالیت می‌کند.
+            </p>
+
+            <br>
+
+            <a
+                href="https://github.com/KianStudio10"
+                target="_blank"
+                class="btn btn-outline"
+            >
+                Kian Studio GitHub ↗
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- VERSIONS -->
+
+<section id="versions">
+
+<div class="container">
+
+    <div class="section-title reveal">
+
+        <small>THE THREE EDITIONS</small>
+
+        <h2>سه نسخه هما</h2>
+
+        <p>
+            نسخه مناسب خودت را انتخاب کن.
+        </p>
+
+    </div>
+
+
+    <div class="versions">
+
+
+        <!-- FREE -->
+
+        <article class="version reveal">
+
+            <span class="version-label">
+                EDITION 01
+            </span>
+
+            <h3>HUMA Free</h3>
+
+            <p>
+                نسخه رایگان هما برای شروع تجربه
+                و استفاده از امکانات پایه.
+            </p>
+
+            <div class="price">
+                کاملاً رایگان
+            </div>
+
+            <ul>
+                <li>نسخه رایگان HUMA</li>
+                <li>رابط کاربری اختصاصی</li>
+                <li>امکانات پایه کلاینت</li>
+                <li>به‌روزرسانی‌ها</li>
+            </ul>
+
+            <a
+                href="downloads/HUMA-Free.zip"
+                class="btn btn-gold"
+            >
+                دانلود HUMA Free
+            </a>
+
+        </article>
+
+
+        <!-- PRO -->
+
+        <article class="version pro reveal">
+
+            <span class="version-label">
+                EDITION 02
+            </span>
+
+            <h3>HUMA Pro</h3>
+
+            <p>
+                نسخه حرفه‌ای هما برای بازیکنانی
+                که امکانات بیشتری می‌خواهند.
+            </p>
+
+            <div class="price">
+                نسخه پولی
+            </div>
+
+            <ul>
+                <li>امکانات نسخه Free</li>
+                <li>قابلیت‌های اختصاصی Pro</li>
+                <li>شخصی‌سازی پیشرفته</li>
+                <li>امکانات ویژه Pro</li>
+            </ul>
+
+            <a href="#support" class="btn btn-outline">
+                اطلاعات خرید
+            </a>
+
+        </article>
+
+
+        <!-- GOD -->
+
+        <article class="version god reveal">
+
+            <span class="version-label">
+                EDITION 03
+            </span>
+
+            <h3>HUMA God</h3>
+
+            <p>
+                نسخه ویژه و پیشرفته هما
+                با بالاترین سطح امکانات.
+            </p>
+
+            <div class="price">
+                نسخه پولی
+            </div>
+
+            <ul>
+                <li>امکانات نسخه‌های قبلی</li>
+                <li>قابلیت‌های اختصاصی God</li>
+                <li>امکانات ویژه</li>
+                <li>تجربه پیشرفته هما</li>
+            </ul>
+
+            <a href="#support" class="btn btn-outline">
+                اطلاعات خرید
+            </a>
+
+        </article>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<section id="features">
+
+<div class="container">
+
+    <div class="section-title reveal">
+
+        <small>WHY HUMA?</small>
+
+        <h2>ویژگی‌های هما</h2>
+
+        <p>
+            یک هویت مستقل برای تجربه‌ای متفاوت.
+        </p>
+
+    </div>
+
+
+    <div class="features">
+
+        <div class="feature reveal">
+
+            <div class="feature-icon"><img src="./Lo.png" alt="HUMA"></div>
+
+            <h3>طراحی اختصاصی</h3>
+
+            <p>
+                رابط کاربری با هویت بصری مخصوص HUMA Client.
+            </p>
+
+        </div>
+
+
+        <div class="feature reveal">
+
+            <div class="feature-icon"><img src="./Lo.png" alt="HUMA"></div>
+
+            <h3>شخصی‌سازی</h3>
+
+            <p>
+                امکان تنظیم محیط و امکانات کلاینت.
+            </p>
+
+        </div>
+
+
+        <div class="feature reveal">
+
+            <div class="feature-icon"><img src="./Lo.png" alt="HUMA"></div>
+
+            <h3>سه نسخه</h3>
+
+            <p>
+                Free، Pro و God برای نیازهای متفاوت.
+            </p>
+
+        </div>
+
+
+        <div class="feature reveal">
+
+            <div class="feature-icon"><img src="./Lo.png" alt="HUMA"></div>
+
+            <h3>هویت هما</h3>
+
+            <p>
+                طراحی الهام‌گرفته از پرنده افسانه‌ای هما.
+            </p>
+
+        </div>
+
+
+        <div class="feature reveal">
+
+            <div class="feature-icon"><img src="./Lo.png" alt="HUMA"></div>
+
+            <h3>توسعه مستمر</h3>
+
+            <p>
+                مسیر توسعه و انتشار نسخه‌های جدید.
+            </p>
+
+        </div>
+
+
+        <div class="feature reveal">
+
+            <div class="feature-icon"><img src="./Lo.png" alt="HUMA"></div>
+
+            <h3>Kian Studio</h3>
+
+            <p>
+                توسعه‌یافته به‌عنوان یکی از پروژه‌های کیان استودیو.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- SUPPORT -->
+
+<section id="support">
+
+<div class="container">
+
+    <div class="section-title reveal">
+
+        <small>CONTACT US</small>
+
+        <h2>پشتیبانی هما</h2>
+
+        <p>
+            ما آماده دریافت پیشنهادها و گزارش‌های شما هستیم.
+        </p>
+
+    </div>
+
+
+    <div class="support-grid">
+
+        <div class="support-card reveal">
+
+            <small style="color:var(--gold3)">
+                GITHUB SUPPORT
+            </small>
+
+            <h3>ثبت تیکت</h3>
+
+            <p>
+                برای گزارش مشکلات، درخواست پشتیبانی
+                یا پیشنهادهای خود تیکت ثبت کنید.
+            </p>
+
+            <a
+                href="https://github.com/HumaClientM/Huma-Client-/issues/new"
+                target="_blank"
+                class="btn btn-gold"
+            >
+                ثبت تیکت ↗
+            </a>
+
+        </div>
+
+
+        <div class="support-card reveal">
+
+            <small style="color:var(--gold3)">
+                EMAIL SUPPORT
+            </small>
+
+            <h3>ارتباط ایمیلی</h3>
+
+            <p>
+                برای ارتباط مستقیم با مدیریت هما
+                از طریق ایمیل اقدام کنید.
+            </p>
+
+            <a
+                id="emailText"
+                class="email"
+                href="#"
+            >
+                YOUR_EMAIL@example.com
+            </a>
+
+            <br><br>
+
+            <a
+                id="emailButton"
+                class="btn btn-outline"
+                href="#"
+            >
+                ارسال ایمیل
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- FAQ -->
+
+<section id="faq">
+
+<div class="container">
+
+    <div class="section-title reveal">
+
+        <small>FAQ</small>
+
+        <h2>سؤالات متداول</h2>
+
+    </div>
+
+
+    <div class="faq reveal">
+
+        <details>
+            <summary>HUMA Client چند نسخه دارد؟</summary>
+            <p>
+                هما دارای سه نسخه Free، Pro و God است.
+            </p>
+        </details>
+
+        <details>
+            <summary>کدام نسخه رایگان است؟</summary>
+            <p>
+                HUMA Free نسخه رایگان هما است.
+            </p>
+        </details>
+
+        <details>
+            <summary>HUMA Pro و God رایگان هستند؟</summary>
+            <p>
+                خیر، این دو نسخه پولی هستند.
+            </p>
+        </details>
+
+        <details>
+            <summary>هما متعلق به کدام مجموعه است؟</summary>
+            <p>
+                HUMA Client یکی از پروژه‌های Kian Studio است.
+            </p>
+        </details>
+
+        <details>
+            <summary>چگونه با پشتیبانی ارتباط بگیریم؟</summary>
+            <p>
+                از طریق ثبت تیکت در GitHub یا ایمیل.
+            </p>
+        </details>
+
+    </div>
+
+</div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="footer">
+
+    <div>
+        <strong>HUMA CLIENT</strong>
+        <br>
+        A KIAN STUDIO PROJECT
+    </div>
+
+    <div>
+        © <span id="year"></span>
+        HUMA Client. All Rights Reserved.
+    </div>
+
+    <a
+        href="https://github.com/HumaClientM/Huma-Client-"
+        target="_blank"
+        class="btn btn-outline"
+    >
+        GitHub ↗
+    </a>
+
+</div>
+
+</footer>
+
+
+<script>
+
+/* EMAIL */
+
+const HUMA_EMAIL = "YOUR_EMAIL@example.com";
+
+document.getElementById("emailText").textContent =
+    HUMA_EMAIL;
+
+document.getElementById("emailText").href =
+    "mailto:" + HUMA_EMAIL;
+
+document.getElementById("emailButton").href =
+    "mailto:" + HUMA_EMAIL;
+
+
+/* YEAR */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+
+/* SCROLL REVEAL */
+
+if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.08, rootMargin: "0px 0px -35px 0px" });
+
+    document.querySelectorAll(".reveal").forEach((element, index) => {
+        element.style.transitionDelay = `${Math.min(index % 4, 3) * 90}ms`;
+        revealObserver.observe(element);
+    });
+} else {
+    document.querySelectorAll(".reveal").forEach(element => {
+        element.classList.add("visible");
+    });
+}
+
+
+/* LOGO CHECK */
+
+document.querySelectorAll('img[src="./Lo.png"]').forEach(img => {
+    img.addEventListener("error", () => {
+        console.error("HUMA logo could not load. Check that Lo.png is beside index.html and spelling/capitalization match exactly.");
+        img.style.visibility = "hidden";
+    }, { once: true });
+});
+
+
+/* GOLD PARTICLES */
+
+const canvas = document.getElementById("particles");
+const ctx = canvas ? canvas.getContext("2d") : null;
+
+let particles = [];
+let canvasWidth = 0;
+let canvasHeight = 0;
+let pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+
+function resizeCanvas() {
+    if (!canvas || !ctx) return;
+
+    pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+
+    canvasWidth = window.innerWidth;
+    canvasHeight = window.innerHeight;
+
+    canvas.width = Math.floor(canvasWidth * pixelRatio);
+    canvas.height = Math.floor(canvasHeight * pixelRatio);
+
+    canvas.style.width = `${canvasWidth}px`;
+    canvas.style.height = `${canvasHeight}px`;
+
+    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+}
+
+class Particle {
+
+    constructor() {
+        this.reset(true);
+    }
+
+    reset(randomY = false) {
+        this.x = Math.random() * canvasWidth;
+        this.y = randomY ? Math.random() * canvasHeight : canvasHeight + 8;
+
+        this.size = Math.random() * 1.7 + 0.45;
+        this.speed = Math.random() * 0.55 + 0.18;
+        this.opacity = Math.random() * 0.55 + 0.18;
+        this.drift = (Math.random() - 0.5) * 0.25;
+    }
+
+    update() {
+        this.y -= this.speed;
+        this.x += this.drift;
+
+        if (this.y < -10) this.reset();
+
+        if (this.x < -10) this.x = canvasWidth + 10;
+        if (this.x > canvasWidth + 10) this.x = -10;
+    }
+
+    draw() {
+        ctx.beginPath();
+
+        ctx.arc(
+            this.x,
+            this.y,
+            this.size,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fillStyle = `rgba(225,177,82,${this.opacity})`;
+
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = "#d5a441";
+
+        ctx.fill();
+
+        ctx.shadowBlur = 0;
+    }
+}
+
+function animateParticles() {
+    if (!ctx) return;
+
+    ctx.clearRect(
+        0,
+        0,
+        canvasWidth,
+        canvasHeight
+    );
+
+    particles.forEach(particle => {
+        particle.update();
+        particle.draw();
+    });
+
+    requestAnimationFrame(animateParticles);
+}
+
+if (
+    canvas &&
+    ctx &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+) {
+    resizeCanvas();
+
+    const particleCount = Math.min(
+        75,
+        Math.max(30, Math.floor(window.innerWidth / 18))
+    );
+
+    particles = Array.from(
+        { length: particleCount },
+        () => new Particle()
+    );
+
+    window.addEventListener("resize", resizeCanvas, {
+        passive:true
+    });
+
+    animateParticles();
+
+} else if (canvas) {
+    canvas.style.display = "none";
+}
+
+
+/* BUTTON EFFECT */
+
+document.querySelectorAll(".btn").forEach(button => {
+
+    button.addEventListener("mouseenter", () => {
+        button.style.filter = "brightness(1.15)";
+    });
+
+    button.addEventListener("mouseleave", () => {
+        button.style.filter = "brightness(1)";
+    });
+
+});
+
+</script>
+
+</body>
+</html>escription" content="HUMA Client - The Legend of Minecraft Clients">
 
 <style>
 
